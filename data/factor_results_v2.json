@@ -1,0 +1,159 @@
+{
+  "CN-Rotation": {
+    "roc_60": {
+      "ic_mean": 0.01061,
+      "ic_std": 0.46474,
+      "ic_ir": 0.02283,
+      "ic_pos": 0.50226,
+      "recent_ic": 0.08031,
+      "roll_neg_ratio": 0.43213,
+      "n_weeks": 442
+    },
+    "roc_120": {
+      "ic_mean": 0.02597,
+      "ic_std": 0.46075,
+      "ic_ir": 0.05636,
+      "ic_pos": 0.54779,
+      "recent_ic": 0.08443,
+      "roll_neg_ratio": 0.29837,
+      "n_weeks": 429
+    },
+    "hv_60": {
+      "ic_mean": -0.02789,
+      "ic_std": 0.51586,
+      "ic_ir": -0.05406,
+      "ic_pos": 0.49774,
+      "recent_ic": -0.01674,
+      "roll_neg_ratio": 0.55656,
+      "n_weeks": 442
+    },
+    "rsi_14": {
+      "ic_mean": -0.00418,
+      "ic_std": 0.41211,
+      "ic_ir": -0.01014,
+      "ic_pos": 0.49889,
+      "recent_ic": 0.10949,
+      "roll_neg_ratio": 0.62306,
+      "n_weeks": 451
+    },
+    "trend_quality": {
+      "ic_mean": 0.0289,
+      "ic_std": 0.45063,
+      "ic_ir": 0.06412,
+      "ic_pos": 0.54237,
+      "recent_ic": 0.09342,
+      "roll_neg_ratio": 0.29298,
+      "n_weeks": 413
+    },
+    "parkinson_vol": {
+      "ic_mean": -0.01503,
+      "ic_std": 0.51523,
+      "ic_ir": -0.02918,
+      "ic_pos": 0.50222,
+      "recent_ic": 0.04191,
+      "roll_neg_ratio": 0.47111,
+      "n_weeks": 450
+    },
+    "v_p_divergence": {
+      "ic_mean": -0.0139,
+      "ic_std": 0.29031,
+      "ic_ir": -0.04788,
+      "ic_pos": 0.48458,
+      "recent_ic": -0.00671,
+      "roll_neg_ratio": 0.6652,
+      "n_weeks": 454
+    },
+    "relative_strength": {
+      "ic_mean": 0.01071,
+      "ic_std": 0.4697,
+      "ic_ir": 0.02281,
+      "ic_pos": 0.51247,
+      "recent_ic": 0.06631,
+      "roll_neg_ratio": 0.4127,
+      "n_weeks": 441
+    },
+    "low_vol_break": {
+      "ic_mean": -0.00166,
+      "ic_std": 0.3573,
+      "ic_ir": -0.00464,
+      "ic_pos": 0.51402,
+      "recent_ic": 0.10313,
+      "roll_neg_ratio": 0.66355,
+      "n_weeks": 428
+    },
+    "ma_resonance": {
+      "ic_mean": 0.01991,
+      "ic_std": 0.43268,
+      "ic_ir": 0.04601,
+      "ic_pos": 0.53642,
+      "recent_ic": 0.10582,
+      "roll_neg_ratio": 0.26269,
+      "n_weeks": 453
+    }
+  },
+  "OS-Trend": {
+    "roc_60": {
+      "ic_mean": -0.02231,
+      "ic_std": 0.55505,
+      "ic_ir": -0.0402,
+      "ic_pos": 0.4613,
+      "recent_ic": 0.09982,
+      "roll_neg_ratio": 0.60991,
+      "n_weeks": 323
+    },
+    "roc_120": {
+      "ic_mean": 0.00226,
+      "ic_std": 0.54809,
+      "ic_ir": 0.00413,
+      "ic_pos": 0.49196,
+      "recent_ic": 0.05357,
+      "roll_neg_ratio": 0.51768,
+      "n_weeks": 311
+    },
+    "hv_60": {
+      "ic_mean": -0.05962,
+      "ic_std": 0.51365,
+      "ic_ir": -0.11608,
+      "ic_pos": 0.41486,
+      "recent_ic": -0.0174,
+      "roll_neg_ratio": 0.71517,
+      "n_weeks": 323
+    },
+    "cross_mom": {
+      "ic_mean": 0.01352,
+      "ic_std": 0.55808,
+      "ic_ir": 0.02423,
+      "ic_pos": 0.5209,
+      "recent_ic": 0.05128,
+      "roll_neg_ratio": 0.45659,
+      "n_weeks": 311
+    },
+    "vol_adj_mom": {
+      "ic_mean": -0.00704,
+      "ic_std": 0.55177,
+      "ic_ir": -0.01276,
+      "ic_pos": 0.49068,
+      "recent_ic": 0.05861,
+      "roll_neg_ratio": 0.58385,
+      "n_weeks": 322
+    },
+    "ma200_dev": {
+      "ic_mean": 0.0066,
+      "ic_std": 0.55695,
+      "ic_ir": 0.01185,
+      "ic_pos": 0.50338,
+      "recent_ic": 0.06914,
+      "roll_neg_ratio": 0.53716,
+      "n_weeks": 296
+    },
+    "trend_persist": {
+      "ic_mean": 0.02471,
+      "ic_std": 0.53203,
+      "ic_ir": 0.04645,
+      "ic_pos": 0.48944,
+      "recent_ic": 0.06227,
+      "roll_neg_ratio": 0.41901,
+      "n_weeks": 284
+    }
+  }
+}

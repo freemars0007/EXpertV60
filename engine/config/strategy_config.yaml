@@ -1,0 +1,221 @@
+# V60 Framework v10 — 策略配置文件
+# 这是参数的单一来源 (single source of truth)
+# 代码中不硬编码任何参数
+
+backtest:
+  start_date: "2018-01-01"
+  end_date: "2025-12-31"
+  initial_capital: 1000000
+  cost_per_side: 0.0015          # 15bp 单边
+  rebalance_weekday: 4           # 0=Mon, 4=Fri
+  min_trade_ratio: 0.06          # 最低交易额: 组合价值6%
+  max_tolerance: 0.30            # 持仓偏离容差 30%
+
+# --- ETF池定义 ---
+pool:
+  cn_equity:
+    - 510300.SH   # 沪深300
+    - 510500.SH   # 中证500
+    - 159915.SZ   # 创业板
+    - 510050.SH   # 上证50
+    - 159919.SZ   # 沪深300ETF
+    - 512880.SH   # 证券ETF
+    - 512690.SH   # 酒ETF
+    - 512100.SH   # 中证1000
+    - 512010.SH   # 医药ETF
+    - 512480.SH   # 半导体ETF
+    - 512800.SH   # 银行ETF
+    - 512660.SH   # 军工ETF
+    - 512720.SH   # 计算机ETF
+    - 512170.SH   # 医疗ETF
+    - 512890.SH   # 红利低波ETF
+    - 159995.SZ   # 芯片ETF
+    - 512580.SH   # 环保ETF
+    - 159928.SZ   # 消费ETF (防御)
+    - 515880.SH   # 通信ETF (周期)
+  cn_gold:
+    - 518880.SH
+    - 518800.SH
+    - 159934.SZ
+    - 159937.SZ
+    - 518600.SH
+  cn_bond:
+    - 511010.SH
+    - 511260.SH
+    - 511220.SH
+    - 511380.SH
+  os_equity:
+    - 513100.SH   # 纳指100
+    - 513500.SH   # 标普500
+    - 159941.SZ   # 纳指ETF
+    - 159632.SZ   # 纳指ETF
+    - 513520.SH   # 日经ETF
+    - 513300.SH   # 日经ETF
+
+  # 弹性候选池 (双牛时动量自动选前3)
+  elastic_candidates:
+    - 588000.SH   # 科创50
+    - 512480.SH   # 半导体
+    - 515880.SH   # 通信
+    - 159915.SZ   # 创业板
+    - 512100.SH   # 中证1000
+    - 159995.SZ   # 芯片
+    - 512660.SH   # 军工
+    - 512720.SH   # 计算机
+    - 512880.SH   # 证券
+    - 159819.SZ   # AI
+    - 515050.SH   # 5G
+    - 516160.SH   # 新能源
+    - 159869.SZ   # 游戏
+    - 159808.SZ   # 云计算
+    - 516510.SH   # 智能汽车
+    - 512400.SH   # 有色金属
+
+  elastic_boost_set:   # 双牛时动量加分
+    - 159915.SZ
+    - 512100.SH
+    - 512480.SH
+    - 512660.SH
+    - 512720.SH
+    - 159995.SZ
+    - 515880.SH
+
+# --- 信号阈值 ---
+signals:
+  cn_breadth_bull: 0.50           # CN广度 > 50% = 牛市
+  cn_breadth_ma_window: 200       # MA200
+  cn_breadth_min_samples: 60       # 最少60根K线
+  v_reversal:
+    breadth_low: 0.30              # 广度下限
+    breadth_high: 0.50             # 广度上限
+    jump_threshold: 0.15           # 2月内跳升幅度
+    lookback_weeks: 8              # 回看8周
+  os_ref: 513100.SH               # 纳指参考
+  gold_ref: 518880.SH              # 黄金参考
+
+# --- 因子权重 ---
+factors:
+  eq_momentum:
+    weights: {21: 0.30, 63: 0.30, 126: 0.25, 252: 0.15}
+    scale: 4.0
+  vqp:
+    volume_window: 20
+  lvm:
+    amp_window: 20
+    scale: 0.01
+  liquidity:
+    amount_window: 20
+    scale: 0.01
+  os_momentum:
+    mom6_weight: 0.6
+    mom12_weight: 0.4
+    ma220_window: 220
+    bias_reversal_threshold: -0.10  # 乖离<-10%触发反转
+    momentum_cap: 0.05              # 反转激活线
+
+# --- 综合评分 ---
+scoring:
+  eq_weights: {mom: 0.45, vqp: 0.25, lvm: 0.20, valuation: 0.10}
+  valuation_scale: 1.5              # (1 - PE_pct/100) * scale
+
+# --- 体制矩阵 (8状态) ---
+regime_matrix:
+  "1,1,1": {os: 0.45, cn_eq: 0.25, cn_gold: 0.25, cn_bond: 0.05}    # 双牛
+  "1,1,0": {os: 0.55, cn_eq: 0.25, cn_gold: 0.10, cn_bond: 0.10}    # 双牛(金弱)
+  "1,0,1": {os: 0.15, cn_eq: 0.40, cn_gold: 0.40, cn_bond: 0.05}    # A股独强+金
+  "1,0,0": {os: 0.10, cn_eq: 0.40, cn_gold: 0.30, cn_bond: 0.20}    # A股独强
+  "0,1,1": {os: 0.40, cn_eq: 0.05, cn_gold: 0.50, cn_bond: 0.05}    # 海外独强+金
+  "0,1,0": {os: 0.45, cn_eq: 0.05, cn_gold: 0.35, cn_bond: 0.15}    # 海外独强
+  "0,0,1": {os: 0.05, cn_eq: 0.05, cn_gold: 0.80, cn_bond: 0.10}    # 全面防御+金
+  "0,0,0": {os: 0.05, cn_eq: 0.02, cn_gold: 0.35, cn_bond: 0.58}    # 全面防御
+  cn_bull_keys:                     # CN牛状态（P2波动率情绪激活域）
+    - "1,1,1"
+    - "1,1,0"
+    - "1,0,1"
+    - "1,0,0"
+
+# --- 权重调整链 ---
+adjustments:
+  momentum:
+    os_shift: 0.05
+    os_bounds: [0.05, 0.80]
+  vol_parity:
+    cn_proxy: [510300.SH, 510500.SH, 159915.SZ, 510050.SH, 159919.SZ]
+    os_proxy: [513100.SH, 513500.SH]
+    window: 63
+    ratio_bounds: [0.70, 1.30]
+  correlation_cb:
+    window: 63
+    min_samples: 30
+    high_corr: 0.70  # CN-OS 相关>0.70 → 减持权益10%，转向黄金
+    low_corr: -0.10  # CN-OS 相关<-0.10 → 增持权益10%
+    reduction: 0.10
+    cn_weight_share: 0.4
+    os_weight_share: 0.6
+    boost_os_share: 0.4
+    boost_cn_share: 0.6
+  dd_cb:
+    mild_threshold: -0.10   # DD < 10% 触发
+    severe_threshold: -0.15 # DD < 15% → 权益 ×0.50
+    extreme_threshold: -0.20 # DD < 20% → 权益 ×0.25
+    gold_allocation: 0.70   # 减持权益的70%转黄金
+    bond_allocation: 0.30   # 减持权益的30%转债券
+
+# --- 波动率自适应 ---
+vol_adaptive:
+  window: 14
+  target_vol: 0.20           # 年化波动率目标20%
+  proxies: [513100.SH, 510300.SH, 518880.SH]
+  floor: 0.20                # 最低仓位20%
+
+# --- P1: 黄金弱势 ---
+gold_weakness:
+  mom_window: 63
+  mom_threshold: -0.03       # 3月动量<-3%
+  release_to: 0.10           # 释放至10%
+
+# --- P2: 波动率情绪 ---
+vol_sentiment:
+  window: 252                # 滚动窗口250日
+  step: 21                   # 每21日一个采样点
+  low_vol_threshold: 30      # 波动率<30分位 = 低波动
+  bond_take: 0.03            # 从债券挪3%给CN权益
+
+# --- 黄金增强 ---
+gold_boost:
+  mom_window: 63
+  mom_threshold: 0.05        # 3月动量>5%触发
+  min_weight: 0.35           # 最低黄金权重
+  bond_share: 0.5            # 增持黄金50%来自债券
+
+# --- 持仓配置 ---
+positioning:
+  n_holdings:
+    dual_bull:  {os: 2, cn: 4, gold: 2, bond: 1}   # 双牛 9只
+    transition: {os: 2, cn: 4, gold: 2, bond: 1}   # 过渡 8只
+    single:    {os: 2, cn: 3, gold: 2, bond: 1}    # 单边 8只
+    defense:   {os: 1, cn: 2, gold: 2, bond: 1}    # 防御 6只
+
+# --- 估值映射 ---
+valuation:
+  index_map:
+    510300.SH: 沪深300
+    510050.SH: 上证50
+    159919.SZ: 沪深300
+    510500.SH: 中证500
+    512880.SH: 中证500
+    512800.SH: 上证50
+    512010.SH: 上证50
+    512690.SH: 沪深300
+    512890.SH: 上证红利
+    159915.SZ: 创业板50
+    512100.SH: 中证1000
+    512660.SH: 中证1000
+    512720.SH: 中证1000
+    512170.SH: 创业板50
+    159995.SZ: 创业板50
+    512580.SH: 中证500
+    159928.SZ: 沪深300
+    515880.SH: 中证1000
+    512480.SH: 创业板50
+  data_file: data/index_valuation_master.csv

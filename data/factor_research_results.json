@@ -1,0 +1,188 @@
+{
+  "CN-Rotation": {
+    "volume_price_div": {
+      "ic_mean": -0.0211,
+      "ic_std": 0.299,
+      "ic_ir": -0.0705,
+      "ic_pos_ratio": 0.4912,
+      "recent_ic_52w": 0.0041,
+      "n_weeks": 454,
+      "qualify": "False"
+    },
+    "multi_ma_resonance": {
+      "ic_mean": 0.0348,
+      "ic_std": 0.4231,
+      "ic_ir": 0.0824,
+      "ic_pos_ratio": 0.5475,
+      "recent_ic_52w": 0.1143,
+      "n_weeks": 453,
+      "qualify": "False"
+    },
+    "parkinson_vol": {
+      "ic_mean": 0.0303,
+      "ic_std": 0.497,
+      "ic_ir": 0.0611,
+      "ic_pos_ratio": 0.5467,
+      "recent_ic_52w": 0.1608,
+      "n_weeks": 450,
+      "qualify": "False"
+    },
+    "low_vol_breakout": {
+      "ic_mean": 0.0259,
+      "ic_std": 0.3608,
+      "ic_ir": 0.0719,
+      "ic_pos_ratio": 0.5467,
+      "recent_ic_52w": 0.0922,
+      "n_weeks": 428,
+      "qualify": "False"
+    },
+    "relative_strength": {
+      "ic_mean": 0.0458,
+      "ic_std": 0.4618,
+      "ic_ir": 0.0992,
+      "ic_pos_ratio": 0.5488,
+      "recent_ic_52w": 0.0935,
+      "n_weeks": 441,
+      "qualify": "False"
+    },
+    "trend_quality": {
+      "ic_mean": 0.0262,
+      "ic_std": 0.4421,
+      "ic_ir": 0.0593,
+      "ic_pos_ratio": 0.5351,
+      "recent_ic_52w": 0.1022,
+      "n_weeks": 413,
+      "qualify": "False"
+    },
+    "factor_correlation": {
+      "volume_price_div": {
+        "volume_price_div": 1.0,
+        "multi_ma_resonance": 0.146,
+        "parkinson_vol": -0.345,
+        "low_vol_breakout": 0.059,
+        "relative_strength": -0.293,
+        "trend_quality": -0.111
+      },
+      "multi_ma_resonance": {
+        "volume_price_div": 0.146,
+        "multi_ma_resonance": 1.0,
+        "parkinson_vol": -0.031,
+        "low_vol_breakout": 0.482,
+        "relative_strength": 0.333,
+        "trend_quality": 0.18
+      },
+      "parkinson_vol": {
+        "volume_price_div": -0.345,
+        "multi_ma_resonance": -0.031,
+        "parkinson_vol": 1.0,
+        "low_vol_breakout": -0.024,
+        "relative_strength": 0.321,
+        "trend_quality": 0.132
+      },
+      "low_vol_breakout": {
+        "volume_price_div": 0.059,
+        "multi_ma_resonance": 0.482,
+        "parkinson_vol": -0.024,
+        "low_vol_breakout": 1.0,
+        "relative_strength": 0.294,
+        "trend_quality": 0.143
+      },
+      "relative_strength": {
+        "volume_price_div": -0.293,
+        "multi_ma_resonance": 0.333,
+        "parkinson_vol": 0.321,
+        "low_vol_breakout": 0.294,
+        "relative_strength": 1.0,
+        "trend_quality": 0.135
+      },
+      "trend_quality": {
+        "volume_price_div": -0.111,
+        "multi_ma_resonance": 0.18,
+        "parkinson_vol": 0.132,
+        "low_vol_breakout": 0.143,
+        "relative_strength": 0.135,
+        "trend_quality": 1.0
+      }
+    }
+  },
+  "OS-Trend": {
+    "vol_adj_momentum": {
+      "ic_mean": 0.0124,
+      "ic_std": 0.5332,
+      "ic_ir": 0.0233,
+      "ic_pos_ratio": 0.4969,
+      "recent_ic_52w": -0.0035,
+      "n_weeks": 322,
+      "qualify": "False"
+    },
+    "cross_momentum": {
+      "ic_mean": 0.016,
+      "ic_std": 0.5548,
+      "ic_ir": 0.0288,
+      "ic_pos_ratio": 0.5016,
+      "recent_ic_52w": 0.0118,
+      "n_weeks": 311,
+      "qualify": "False"
+    },
+    "ma200_deviation": {
+      "ic_mean": 0.0532,
+      "ic_std": 0.5565,
+      "ic_ir": 0.0957,
+      "ic_pos_ratio": 0.5709,
+      "recent_ic_52w": 0.1119,
+      "n_weeks": 296,
+      "qualify": "False"
+    },
+    "trend_persistence": {
+      "ic_mean": 0.0133,
+      "ic_std": 0.5384,
+      "ic_ir": 0.0246,
+      "ic_pos_ratio": 0.5211,
+      "recent_ic_52w": 0.0661,
+      "n_weeks": 284,
+      "qualify": "False"
+    },
+    "factor_correlation": {
+      "corr_diversify": {
+        "corr_diversify": NaN,
+        "vol_adj_momentum": NaN,
+        "cross_momentum": NaN,
+        "ma200_deviation": NaN,
+        "trend_persistence": NaN
+      },
+      "vol_adj_momentum": {
+        "corr_diversify": NaN,
+        "vol_adj_momentum": 1.0,
+        "cross_momentum": 0.798,
+        "ma200_deviation": 0.643,
+        "trend_persistence": 0.232
+      },
+      "cross_momentum": {
+        "corr_diversify": NaN,
+        "vol_adj_momentum": 0.798,
+        "cross_momentum": 1.0,
+        "ma200_deviation": 0.87,
+        "trend_persistence": 0.429
+      },
+      "ma200_deviation": {
+        "corr_diversify": NaN,
+        "vol_adj_momentum": 0.643,
+        "cross_momentum": 0.87,
+        "ma200_deviation": 1.0,
+        "trend_persistence": 0.656
+      },
+      "trend_persistence": {
+        "corr_diversify": NaN,
+        "vol_adj_momentum": 0.232,
+        "cross_momentum": 0.429,
+        "ma200_deviation": 0.656,
+        "trend_persistence": 1.0
+      }
+    }
+  },
+  "metadata": {
+    "cn_pool_size": 26,
+    "os_pool_size": 8,
+    "method": "Weekly cross-sectional Spearman IC, 1w forward return"
+  }
+}

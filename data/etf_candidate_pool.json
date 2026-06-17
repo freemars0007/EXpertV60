@@ -1,0 +1,296 @@
+{
+  "strategy_cn_rotation": {
+    "pools": {
+      "A股宽基": [
+        "510300.SH",
+        "510500.SH",
+        "159915.SZ",
+        "510050.SH",
+        "159919.SZ"
+      ],
+      "A股行业": [
+        "512880.SH",
+        "512690.SH",
+        "512100.SH",
+        "512010.SH",
+        "512480.SH",
+        "512800.SH",
+        "512660.SH",
+        "512720.SH",
+        "512170.SH",
+        "512890.SH",
+        "159995.SZ",
+        "512580.SH"
+      ],
+      "黄金商品": [
+        "518880.SH",
+        "518800.SH",
+        "159934.SZ",
+        "159937.SZ",
+        "518600.SH"
+      ],
+      "债券": [
+        "511010.SH",
+        "511260.SH",
+        "511220.SH",
+        "511380.SH"
+      ]
+    },
+    "total": 26
+  },
+  "strategy_os_trend": {
+    "pools": {
+      "跨境": [
+        "513100.SH",
+        "513500.SH",
+        "513050.SH",
+        "513520.SH",
+        "159941.SZ",
+        "159605.SZ",
+        "159632.SZ",
+        "513300.SH"
+      ]
+    },
+    "total": 8
+  },
+  "all_candidates": [
+    {
+      "code": "510300.SH",
+      "market": "SH",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "510500.SH",
+      "market": "SH",
+      "date_start": "2013-03-15",
+      "date_end": "2026-06-12",
+      "records": "3216"
+    },
+    {
+      "code": "159915.SZ",
+      "market": "SZ",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2290"
+    },
+    {
+      "code": "510050.SH",
+      "market": "SH",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "159919.SZ",
+      "market": "SZ",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2290"
+    },
+    {
+      "code": "512880.SH",
+      "market": "SH",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "512690.SH",
+      "market": "SH",
+      "date_start": "2019-05-06",
+      "date_end": "2026-06-12",
+      "records": "1725"
+    },
+    {
+      "code": "512100.SH",
+      "market": "SH",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "512010.SH",
+      "market": "SH",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "512480.SH",
+      "market": "SH",
+      "date_start": "2019-06-12",
+      "date_end": "2026-06-12",
+      "records": "1699"
+    },
+    {
+      "code": "512800.SH",
+      "market": "SH",
+      "date_start": "2017-08-03",
+      "date_end": "2026-06-12",
+      "records": "2149"
+    },
+    {
+      "code": "512660.SH",
+      "market": "SH",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "512720.SH",
+      "market": "SH",
+      "date_start": "2019-08-16",
+      "date_end": "2026-06-12",
+      "records": "1652"
+    },
+    {
+      "code": "512170.SH",
+      "market": "SH",
+      "date_start": "2019-06-17",
+      "date_end": "2026-06-12",
+      "records": "1696"
+    },
+    {
+      "code": "512890.SH",
+      "market": "SH",
+      "date_start": "2019-01-18",
+      "date_end": "2026-06-12",
+      "records": "1792"
+    },
+    {
+      "code": "159995.SZ",
+      "market": "SZ",
+      "date_start": "2020-02-10",
+      "date_end": "2026-06-12",
+      "records": "1539"
+    },
+    {
+      "code": "512580.SH",
+      "market": "SH",
+      "date_start": "2017-02-28",
+      "date_end": "2026-06-12",
+      "records": "2256"
+    },
+    {
+      "code": "518880.SH",
+      "market": "SH",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "518800.SH",
+      "market": "SH",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "159934.SZ",
+      "market": "SZ",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "159937.SZ",
+      "market": "SZ",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "518600.SH",
+      "market": "SH",
+      "date_start": "2020-08-05",
+      "date_end": "2026-06-12",
+      "records": "1418"
+    },
+    {
+      "code": "511010.SH",
+      "market": "SH",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "511260.SH",
+      "market": "SH",
+      "date_start": "2017-08-24",
+      "date_end": "2026-06-12",
+      "records": "2134"
+    },
+    {
+      "code": "511220.SH",
+      "market": "SH",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "511380.SH",
+      "market": "SH",
+      "date_start": "2020-04-07",
+      "date_end": "2026-06-12",
+      "records": "1499"
+    },
+    {
+      "code": "513100.SH",
+      "market": "SH",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "513500.SH",
+      "market": "SH",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "513050.SH",
+      "market": "SH",
+      "date_start": "2017-01-18",
+      "date_end": "2026-06-12",
+      "records": "2280"
+    },
+    {
+      "code": "513520.SH",
+      "market": "SH",
+      "date_start": "2019-06-25",
+      "date_end": "2026-06-12",
+      "records": "1690"
+    },
+    {
+      "code": "159941.SZ",
+      "market": "SZ",
+      "date_start": "2017-01-03",
+      "date_end": "2026-06-12",
+      "records": "2291"
+    },
+    {
+      "code": "159605.SZ",
+      "market": "SZ",
+      "date_start": "2021-12-02",
+      "date_end": "2026-06-12",
+      "records": "1096"
+    },
+    {
+      "code": "159632.SZ",
+      "market": "SZ",
+      "date_start": "2022-08-03",
+      "date_end": "2026-06-12",
+      "records": "934"
+    },
+    {
+      "code": "513300.SH",
+      "market": "SH",
+      "date_start": "2020-11-05",
+      "date_end": "2026-06-12",
+      "records": "1358"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+# V60 Framework v10 — CANONICAL (固化的标准参数)
+# 
+# 原则: 
+# 1. 本配置所有参数已冻结 — 不做 IS 网格搜索
+# 2. 任何修改必须有假设驱动的理由，不可基于数据挖掘
+# 3. 参数选择依据分三类: [理论] / [实证-锚定] / [防御性]
+#
+# WFA 验证: MODERATE 过拟合风险 (纯验证, 无优化)
+# 绩效基准: AR 12.20% / Sharpe 1.06 / DD -10.07% / 0负年
+
+backtest:
+  start_date: "2018-01-01"    # [锚定] 覆盖完整牛熊周期
+  end_date: "2025-12-31"      # [锚定] 8年样本
+  initial_capital: 1000000
+  cost_per_side: 0.0015       # [防御] 15bp = ETF万1.5佣金, 风险溢价
+  rebalance_weekday: 4        # [锚定] 周五 (WFA验证-0.1% vs 周四)
+  min_trade_ratio: 0.06       # [防御] 6% = 避免小额频繁交易
+  max_tolerance: 0.30         # [防御] 30%容差减少换手
+
+pool:
+  cn_equity:  # [理论] 覆盖大/中/小盘 + 行业ETF (多样性)
+    - 510300.SH   # 沪深300 (大盘基准)
+    - 510500.SH   # 中证500 (中盘)
+    - 159915.SZ   # 创业板 (成长)
+    - 510050.SH   # 上证50 (大盘价值)
+    - 159919.SZ   # 沪深300 (替代)
+    - 512880.SH   # 证券 (周期)
+    - 512690.SH   # 酒 (消费)
+    - 512100.SH   # 中证1000 (小盘)
+    - 512010.SH   # 医药 (防御)
+    - 512480.SH   # 半导体 (科技)
+    - 512800.SH   # 银行 (金融)
+    - 512660.SH   # 军工 (主题)
+    - 512720.SH   # 计算机 (科技)
+    - 512170.SH   # 医疗 (防御)
+    - 512890.SH   # 红利低波 (价值)
+    - 159995.SZ   # 芯片 (科技)
+    - 512580.SH   # 环保 (主题)
+    - 159928.SZ   # 消费 (防御)
+    - 515880.SH   # 通信 (周期)
+  cn_gold:
+    - 518880.SH   # [理论] 黄金ETF ×5, 等权分散
+    - 518800.SH
+    - 159934.SZ
+    - 159937.SZ
+    - 518600.SH
+  cn_bond:
+    - 511010.SH   # [理论] 国债ETF ×4
+    - 511260.SH
+    - 511220.SH
+    - 511380.SH
+  os_equity:
+    - 513100.SH   # 纳指100 (参考信号)
+    - 513500.SH   # 标普500
+    - 159941.SZ   # 纳指
+    - 159632.SZ   # 纳指
+    - 513520.SH   # 日经
+    - 513300.SH   # 日经
+
+  elastic_candidates:  # [实证] 双牛时从16只候选按动量自动选前3
+    - 588000.SH
+    - 512480.SH
+    - 515880.SH
+    - 159915.SZ
+    - 512100.SH
+    - 159995.SZ
+    - 512660.SH
+    - 512720.SH
+    - 512880.SH
+    - 159819.SZ
+    - 515050.SH
+    - 516160.SH
+    - 159869.SZ
+    - 159808.SZ
+    - 516510.SH
+    - 512400.SH
+
+  elastic_boost_set:  # [实证] 双牛时0.01加分
+    - 159915.SZ
+    - 512100.SH
+    - 512480.SH
+    - 512660.SH
+    - 512720.SH
+    - 159995.SZ
+    - 515880.SH
+
+signals:
+  cn_breadth_bull: 0.50       # [理论] 50% = 过半ETF在MA200上方
+  cn_breadth_ma_window: 200   # [理论] 200日均线 = 长期趋势
+  cn_breadth_min_samples: 60  # [防御] 最少60个样本
+  v_reversal:                 # [实证] V型反转补动量盲区
+    breadth_low: 0.30         # 广度下限
+    breadth_high: 0.50        # 广度上限
+    jump_threshold: 0.15      # 2月内跳升幅度阈值
+    lookback_weeks: 8         # 回看窗口
+  os_ref: 513100.SH           # [锚定] 纳指100 = 海外基准
+  gold_ref: 518880.SH         # [锚定] 黄金ETF基准
+
+factors:
+  eq_momentum:
+    weights: {21: 0.30, 63: 0.30, 126: 0.25, 252: 0.15}  # [理论] 多期限动量
+    scale: 4.0                # [锚定] 与v9对齐
+  vqp:
+    volume_window: 20         # [理论] 20日量价关系
+  lvm:
+    amp_window: 20            # [理论] 低波动溢价
+    scale: 0.01
+  liquidity:
+    amount_window: 20
+    scale: 0.01
+  os_momentum:
+    mom6_weight: 0.6          # [理论] 半年动量权重大于1年
+    mom12_weight: 0.4
+    ma220_window: 220
+    bias_reversal_threshold: -0.10  # [理论] 乖离超-10%均值回归
+    momentum_cap: 0.05              # [理论] 反转只对弱动量标的有效
+  csm:
+    window: 63                # [理论] 63日截面动量 = 相对强度
+
+scoring:
+  valuation_scale: 1.5        # [锚定] PE分位得分缩放
+  eq_weights:                 # [理论] 动量为主导, 其他为辅助
+    mom: 0.43
+    csm: 0.02                 # 截面动量 (辅助)
+    vqp: 0.25
+    lvm: 0.20
+    valuation: 0.10
+  min_score: -999             # [防御] 不过滤
+
+regime_matrix:  # [理论] 4状态 (CN×OS), Gold通过调节器处理
+  dual_bull:  {os: 0.45, cn_eq: 0.35, cn_gold: 0.10, cn_bond: 0.10}
+  cn_lead:    {os: 0.10, cn_eq: 0.40, cn_gold: 0.35, cn_bond: 0.15}
+  os_lead:    {os: 0.40, cn_eq: 0.05, cn_gold: 0.40, cn_bond: 0.15}
+  defense:    {os: 0.05, cn_eq: 0.02, cn_gold: 0.43, cn_bond: 0.50}
+  cn_bull_keys: [dual_bull, cn_lead]
+
+adjustments:
+  momentum:
+    os_shift: 0.05            # [理论] 动量差值调整幅度
+    os_bounds: [0.05, 0.80]   # [防御] 防止极端敞口
+  vol_parity:
+    cn_proxy: [510300.SH, 510500.SH, 159915.SZ, 510050.SH, 159919.SZ]
+    os_proxy: [513100.SH, 513500.SH]
+    window: 63                # [理论] 63日波动率
+    ratio_bounds: [0.70, 1.30]  # [防御] 限制调整幅度
+  correlation_cb:
+    window: 63
+    min_samples: 30
+    high_corr: 0.70           # [理论] 中美股市常规正相关
+    low_corr: -0.10           # [理论] 负相关 = 分散化
+    reduction: 0.10           # [防御] 单步10%调整
+    cn_weight_share: 0.4
+    os_weight_share: 0.6
+    boost_os_share: 0.4
+    boost_cn_share: 0.6
+  dd_cb:
+    mild_threshold: -0.10     # [防御] 10%回撤 = 黄色预警
+    severe_threshold: -0.15   # [防御] 15%回撤 = 红色预警
+    extreme_threshold: -0.20  # [防御] 20%回撤 = 紧急
+    gold_allocation: 0.70     # [防御] 减持权益→70%黄金
+    bond_allocation: 0.30     # [防御] 减持权益→30%债券
+
+vol_adaptive:
+  window: 14                  # [理论] 14日短期波动率
+  target_vol: 0.20            # [锚定] 年化20%波动率目标
+  proxies: [513100.SH, 510300.SH, 518880.SH]  # [理论] 三类资产代理
+  floor: 0.20                 # [防御] 最低仓位20%
+
+gold_modulation:
+  mom_window: 63              # [理论] 3月动量
+  weakness_threshold: -0.03   # [锚定] 黄金动量<-3% = 弱势
+  weakness_release_to: 0.10   # [锚定] 双牛弱金→持仓降至10%
+  strength_threshold: 0.05    # [锚定] 黄金动量>5% = 强势
+  strength_min_weight: 0.35   # [锚定] 非双牛强金→最低35%仓位
+  strength_bond_share: 0.5    # [锚定] 增仓50%来自债券
+
+positioning:
+  n_holdings:                 # [锚定] 控制组合复杂度
+    dual_bull:  {os: 2, cn: 4, gold: 2, bond: 1}
+    cn_lead:    {os: 2, cn: 4, gold: 2, bond: 1}
+    os_lead:    {os: 2, cn: 3, gold: 2, bond: 1}
+    defense:    {os: 1, cn: 2, gold: 2, bond: 1}
+
+valuation:
+  index_map:  # [锚定] ETF→指数PE分位映射
+    510300.SH: 沪深300
+    510050.SH: 上证50
+    159919.SZ: 沪深300
+    510500.SH: 中证500
+    512880.SH: 中证500
+    512800.SH: 上证50
+    512010.SH: 上证50
+    512690.SH: 沪深300
+    512890.SH: 上证红利
+    159915.SZ: 创业板50
+    512100.SH: 中证1000
+    512660.SH: 中证1000
+    512720.SH: 中证1000
+    512170.SH: 创业板50
+    159995.SZ: 创业板50
+    512580.SH: 中证500
+    159928.SZ: 沪深300
+    515880.SH: 中证1000
+    512480.SH: 创业板50
+  data_file: data/index_valuation_master.csv
